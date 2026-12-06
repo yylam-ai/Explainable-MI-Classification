@@ -1,0 +1,46 @@
+{
+  "split_csv": "splits/current_5fold.csv",
+  "data_root": "data/complete_HMC_QU",
+  "output_root": "runs",
+  "models": [
+    "cnn",
+    "gnn",
+    "minirocket",
+    "multirocket",
+    "nasgnn"
+  ],
+  "seed": 42,
+  "device": "cpu",
+  "threads": 4,
+  "workers": 0,
+  "detector": {
+    "epochs": 10000,
+    "patience": 100,
+    "batch_size": 16,
+    "learning_rate": 0.0001,
+    "input_size": 112,
+    "annotation_stride": 2,
+    "annotation_coordinates": "rc",
+    "pretrained": true,
+    "augmentation_probability": 0.9
+  },
+  "nas": {
+    "epochs": 50,
+    "patience": 15,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "max_trials": null,
+    "metric": "f1_score"
+  },
+  "classifier": {
+    "procedure": "validation_only",
+    "epochs": 100,
+    "patience": 20,
+    "metric": "f1_score",
+    "max_grid_candidates": null,
+    "grid_overrides": {},
+    "seed": 42
+  },
+  "source_frame_index_base": 0
+}
